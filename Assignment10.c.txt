@@ -1,0 +1,83 @@
+/*
+ * Programming and Problem Solving - Lab Assignment No: 10
+ * Problem Statement: Write a C program to print the month-by-month calendar
+ *                    for the given year.
+ */
+
+#include <stdio.h>
+#include <time.h>
+
+int is_leap_year(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+int get_days_in_month(int month, int year) {
+    int days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (month == 1 && is_leap_year(year)) {
+        return 29;
+    }
+    return days[month];
+}
+
+/* Returns day of week (0 = Sunday, ..., 6 = Saturday) for the 1st of the given month/year */
+int get_first_weekday(int year, int month) {
+    struct tm date = {0};
+    date.tm_year = year - 1900;
+    date.tm_mon = month;
+    date.tm_mday = 1;
+    date.tm_hour = 12; /* Avoid DST edge cases */
+
+    if (mktime(&date) != -1) {
+        return date.tm_wday;
+    }
+
+    /* Fallback (Sakamoto's algorithm) for years outside time_t range */
+    static const int t[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
+    int y = year;
+    int m = month + 1;
+    if (m < 3) {
+        y -= 1;
+    }
+    return (y + y / 4 - y / 100 + y / 400 + t[m - 1] + 1) % 7;
+}
+
+int main(void) {
+    int year;
+    const char *month_names[] = {
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    };
+
+    printf("Enter the year (e.g., 2026): ");
+    if (scanf("%d", &year) != 1 || year < 1) {
+        printf("Invalid year entered.\n");
+        return 1;
+    }
+
+    printf("\n============== CALENDAR - %d ==============\n", year);
+
+    for (int month = 0; month < 12; month++) {
+        int days = get_days_in_month(month, year);
+        int start_day = get_first_weekday(year, month);
+
+        printf("\n  ------------ %s %d ------------\n", month_names[month], year);
+        printf("  Sun  Mon  Tue  Wed  Thu  Fri  Sat\n");
+
+        for (int space = 0; space < start_day; space++) {
+            printf("     ");
+        }
+
+        for (int day = 1; day <= days; day++) {
+            printf("%5d", day);
+            if ((start_day + day) % 7 == 0) {
+                printf("\n");
+            }
+        }
+        if ((start_day + days) % 7 != 0) {
+            printf("\n");
+        }
+    }
+
+    return 0;
+}

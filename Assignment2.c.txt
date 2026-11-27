@@ -1,0 +1,28 @@
+/*
+ * Programming and Problem Solving - Assignment No: 02
+ * Problem Statement: Find the largest among three numbers.
+ */
+
+#include <stdio.h>
+
+int main(void) {
+    double a, b, c, largest;
+
+    printf("Enter three numbers separated by spaces: ");
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3) {
+        printf("Invalid input. Please enter three valid numbers.\n");
+        return 1;
+    }
+
+    if (a >= b && a >= c) {
+        largest = a;
+    } else if (b >= a && b >= c) {
+        largest = b;
+    } else {
+        largest = c;
+    }
+
+    printf("The largest number is: %g\n", largest);
+
+    return 0;
+}

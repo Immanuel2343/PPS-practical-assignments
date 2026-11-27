@@ -1,0 +1,49 @@
+/*
+ * Programming and Problem Solving - Lab Assignment No: 06
+ * Problem Statement: Write a C function to compute factorial of a number
+ *                    with and without recursion.
+ */
+
+#include <stdio.h>
+
+/* Compute factorial iteratively (without recursion) */
+unsigned long long factorial_iterative(int n) {
+    unsigned long long result = 1;
+    for (int i = 2; i <= n; i++) {
+        result *= (unsigned long long)i;
+    }
+    return result;
+}
+
+/* Compute factorial recursively (with recursion) */
+unsigned long long factorial_recursive(int n) {
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+    return (unsigned long long)n * factorial_recursive(n - 1);
+}
+
+int main(void) {
+    int n;
+
+    printf("Enter a non-negative integer (0 - 20): ");
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input. Please enter a valid integer.\n");
+        return 1;
+    }
+
+    if (n < 0) {
+        printf("Factorial is not defined for negative numbers.\n");
+        return 1;
+    }
+
+    if (n > 20) {
+        printf("Warning: Factorial of numbers > 20 overflows 64-bit unsigned integer.\n");
+        return 1;
+    }
+
+    printf("\nFactorial of %d (without recursion) = %llu\n", n, factorial_iterative(n));
+    printf("Factorial of %d (with recursion)    = %llu\n", n, factorial_recursive(n));
+
+    return 0;
+}

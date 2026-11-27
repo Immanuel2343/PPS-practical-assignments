@@ -1,0 +1,61 @@
+/*
+ * Programming and Problem Solving - Lab Assignment No: 04
+ * Problem Statement: Write a program in C to perform basic matrix operations
+ *                    (addition and subtraction of two matrices).
+ */
+
+#include <stdio.h>
+
+#define MAX_SIZE 20
+
+int main(void) {
+    int rows, cols;
+    int a[MAX_SIZE][MAX_SIZE], b[MAX_SIZE][MAX_SIZE];
+    int sum[MAX_SIZE][MAX_SIZE], diff[MAX_SIZE][MAX_SIZE];
+
+    printf("Enter number of rows and columns (max %d): ", MAX_SIZE);
+    if (scanf("%d %d", &rows, &cols) != 2 || rows <= 0 || cols <= 0 ||
+        rows > MAX_SIZE || cols > MAX_SIZE) {
+        printf("Invalid matrix dimensions.\n");
+        return 1;
+    }
+
+    printf("\nEnter elements of the first matrix (%dx%d):\n", rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("\nEnter elements of the second matrix (%dx%d):\n", rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &b[i][j]);
+        }
+    }
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+            diff[i][j] = a[i][j] - b[i][j];
+        }
+    }
+
+    printf("\nAddition of two matrices is:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%d\t", sum[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nSubtraction of two matrices (Matrix 1 - Matrix 2) is:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%d\t", diff[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}

@@ -1,0 +1,138 @@
+/*
+ * Programming and Problem Solving - Lab Assignment No: 05
+ * Problem Statement: Write a menu-driven program in C to perform all
+ *                    string operations using built-in functions.
+ */
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 200
+
+void read_string(char *buffer, int size) {
+    if (fgets(buffer, size, stdin) != NULL) {
+        size_t len = strlen(buffer);
+        if (len > 0 && buffer[len - 1] == '\n') {
+            buffer[len - 1] = '\0';
+        }
+    }
+}
+
+void clear_input_buffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+        /* discard */
+    }
+}
+
+void op_string_length(void) {
+    char str[MAX_LEN];
+    printf("Enter a string: ");
+    read_string(str, sizeof(str));
+    printf("Length of \"%s\" is: %zu\n", str, strlen(str));
+}
+
+void op_string_copy(void) {
+    char src[MAX_LEN], dest[MAX_LEN];
+    printf("Enter source string: ");
+    read_string(src, sizeof(src));
+    strcpy(dest, src);
+    printf("Copied string (destination): \"%s\"\n", dest);
+}
+
+void op_string_concat(void) {
+    char str1[MAX_LEN * 2], str2[MAX_LEN];
+    printf("Enter first string: ");
+    read_string(str1, MAX_LEN);
+    printf("Enter second string: ");
+    read_string(str2, sizeof(str2));
+    strcat(str1, str2);
+    printf("Concatenated string: \"%s\"\n", str1);
+}
+
+void op_string_compare(void) {
+    char str1[MAX_LEN], str2[MAX_LEN];
+    printf("Enter first string: ");
+    read_string(str1, sizeof(str1));
+    printf("Enter second string: ");
+    read_string(str2, sizeof(str2));
+
+    int result = strcmp(str1, str2);
+    if (result == 0) {
+        printf("Both strings are equal.\n");
+    } else if (result < 0) {
+        printf("\"%s\" is lexicographically less than \"%s\".\n", str1, str2);
+    } else {
+        printf("\"%s\" is lexicographically greater than \"%s\".\n", str1, str2);
+    }
+}
+
+void op_find_substring(void) {
+    char str[MAX_LEN], sub[MAX_LEN];
+    printf("Enter the main string: ");
+    read_string(str, sizeof(str));
+    printf("Enter the substring to search: ");
+    read_string(sub, sizeof(sub));
+
+    char *pos = strstr(str, sub);
+    if (pos != NULL) {
+        printf("Substring \"%s\" found at index %ld.\n", sub, (long)(pos - str));
+    } else {
+        printf("Substring \"%s\" not found.\n", sub);
+    }
+}
+
+void op_find_character(void) {
+    char str[MAX_LEN];
+    char ch;
+    printf("Enter a string: ");
+    read_string(str, sizeof(str));
+    printf("Enter character to search: ");
+    if (scanf("%c", &ch) == 1) {
+        clear_input_buffer();
+        char *pos = strchr(str, ch);
+        if (pos != NULL) {
+            printf("First occurrence of '%c' found at index %ld.\n", ch, (long)(pos - str));
+        } else {
+            printf("Character '%c' not found in the string.\n", ch);
+        }
+    }
+}
+
+int main(void) {
+    int choice;
+
+    do {
+        printf("\n===== String Operations Menu (Built-in Functions) =====\n");
+        printf("1. String Length (strlen)\n");
+        printf("2. String Copy (strcpy)\n");
+        printf("3. String Concatenation (strcat)\n");
+        printf("4. String Comparison (strcmp)\n");
+        printf("5. Search Substring (strstr)\n");
+        printf("6. Search Character (strchr)\n");
+        printf("7. Exit\n");
+        printf("=======================================================\n");
+        printf("Enter your choice (1-7): ");
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input. Please enter a number between 1 and 7.\n");
+            clear_input_buffer();
+            choice = 0;
+            continue;
+        }
+        clear_input_buffer();
+
+        switch (choice) {
+            case 1: op_string_length(); break;
+            case 2: op_string_copy(); break;
+            case 3: op_string_concat(); break;
+            case 4: op_string_compare(); break;
+            case 5: op_find_substring(); break;
+            case 6: op_find_character(); break;
+            case 7: printf("Exiting program. Goodbye!\n"); break;
+            default: printf("Invalid choice. Please select an option from 1 to 7.\n");
+        }
+    } while (choice != 7);
+
+    return 0;
+}
